@@ -11,3 +11,13 @@ def golub_arrays():
     X, y, s, _, genes, _ = load_golub()
     return X.values.astype(float), y.values.astype(int), (s.values == "train"), X.columns.values, genes
 
+
+def gse_arrays():
+    """X: 1292 x 54630 (DQN, 0-1 ölçek), y: ALL=0/AML=1, prob kimlikleri, meta."""
+    if not (PROC / "gse13159_allaml_expr.parquet").exists():      # ilk çalıştırmada seri matrisinden üret
+        from data_gse13159 import build_subset
+        build_subset()
+    X = pd.read_parquet(PROC / "gse13159_allaml_expr.parquet")
+    meta = pd.read_csv(PROC / "gse13159_allaml_meta.csv", index_col=0).loc[X.index]
+    X = X.loc[:, X.notna().all()]                       # tümü NaN olan 45 AFFX kontrol probu atılır
+    return X.values.astype(np.float32), meta["y"].values.astype(int), X.columns.values, meta
