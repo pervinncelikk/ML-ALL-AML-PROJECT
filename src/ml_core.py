@@ -209,7 +209,7 @@ def selected_features(pipe, n_features):
 
 
 def nested_cv(X, y, model, dataset, tag=None, variant="base", k_fixed="tune", n_jobs=2,
-              n_repeats=N_REPEATS, verbose=True):
+              n_repeats=N_REPEATS, verbose=True, pipeline_fn=None, grid=None, extra_fn=None):
     """İç içe (nested) katmanlı CV. Dış döngü: performans tahmini; iç döngü: hiperparametre seçimi.
     Sonuçlar kat kat diske yazılır (yarıda kesilirse kaldığı yerden sürer)."""
     tag = tag or f"{dataset}_{model}"
@@ -220,9 +220,9 @@ def nested_cv(X, y, model, dataset, tag=None, variant="base", k_fixed="tune", n_
         if (r, f) in have:
             continue
         seed = SEED + r
-        pipe = make_pipeline(model, dataset, seed, variant)
+        pipe = (pipeline_fn or make_pipeline)(model, dataset, seed, variant)
         inner = StratifiedKFold(N_INNER, shuffle=True, random_state=seed)
-        gs = GridSearchCV(pipe, make_grid(model, variant, k_fixed), scoring=INNER_SCORING, cv=inner,
+        gs = GridSearchCV(pipe, grid or make_grid(model, variant, k_fixed), scoring=INNER_SCORING, cv=inner,
                           n_jobs=n_jobs, refit=pick_best)
         t0 = time.perf_counter()
         gs.fit(X[tr], y[tr])                              # YALNIZCA dış eğitim katı
@@ -248,6 +248,7 @@ def nested_cv(X, y, model, dataset, tag=None, variant="base", k_fixed="tune", n_
             "selected": sel, "weights": weights,
             "grid_params": [json.dumps(p, sort_keys=True, default=_jsonable) for p in cvr["params"]],
             "grid_mean_bacc": cvr["mean_test_bacc"], "grid_mean_auc": cvr["mean_test_auc"],
+            **(extra_fn(best) if extra_fn else {}),
         })
         path.write_text(json.dumps({"dataset": dataset, "model": model, "variant": variant, "k_fixed": k_fixed,
                                     "n": len(y), "folds": done}, default=_jsonable))
@@ -318,12 +319,12 @@ def bootstrap_ci(y, pred, score, n_boot=2000, seed=SEED):
     return {k: (float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))) for k, v in acc.items()}
 
 
-def fit_fixed_split(Xtr, ytr, Xte, yte, model, dataset="golub", variant="base", n_jobs=2):
+def fit_fixed_split(Xtr, ytr, Xte, yte, model, dataset="golub", variant="base", n_jobs=2, grid=None, pipeline_fn=None):
     """(a) Sabit bölme: hiperparametreler yalnızca eğitim setinde iç CV ile seçilir;
     bağımsız test seti model seçimi bittikten sonra BİR KEZ kullanılır."""
-    pipe = make_pipeline(model, dataset, SEED, variant)
+    pipe = (pipeline_fn or make_pipeline)(model, dataset, SEED, variant)
     inner = StratifiedKFold(N_INNER, shuffle=True, random_state=SEED)
-    gs = GridSearchCV(pipe, make_grid(model, variant), scoring=INNER_SCORING, cv=inner, n_jobs=n_jobs, refit=pick_best)
+    gs = GridSearchCV(pipe, grid or make_grid(model, variant), scoring=INNER_SCORING, cv=inner, n_jobs=n_jobs, refit=pick_best)
     t0 = time.perf_counter()
     gs.fit(Xtr, ytr)
     t_search = time.perf_counter() - t0
