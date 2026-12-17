@@ -1,0 +1,554 @@
+{
+ "golub": {
+  "enlr": {
+   "n_input_final": 200,
+   "n_nonzero_final": 160,
+   "base_loss": 0.1657499474491407,
+   "n_perm_positive": 124,
+   "top10_perm": [
+    {
+     "feature": "M23197_at",
+     "symbol": "CD33",
+     "perm_importance": 0.009781252195618814
+    },
+    {
+     "feature": "M27891_at",
+     "symbol": "CST3",
+     "perm_importance": 0.008921015190532374
+    },
+    {
+     "feature": "X95735_at",
+     "symbol": "ZYX",
+     "perm_importance": 0.008451304494301044
+    },
+    {
+     "feature": "M27783_s_at",
+     "symbol": "ELANE",
+     "perm_importance": 0.008016991023398281
+    },
+    {
+     "feature": "M92287_at",
+     "symbol": "CCND3",
+     "perm_importance": 0.006948111814796429
+    },
+    {
+     "feature": "M19507_at",
+     "symbol": "MPO",
+     "perm_importance": 0.00651521736959759
+    },
+    {
+     "feature": "M84526_at",
+     "symbol": "CFD",
+     "perm_importance": 0.005614208420938196
+    },
+    {
+     "feature": "HG1612-HT1612_at",
+     "symbol": NaN,
+     "perm_importance": 0.005212612581941821
+    },
+    {
+     "feature": "M83652_s_at",
+     "symbol": "CFP",
+     "perm_importance": 0.0052024522286611636
+    },
+    {
+     "feature": "X51521_at",
+     "symbol": "EZR",
+     "perm_importance": 0.005157481001730431
+    }
+   ],
+   "n_selected_all25": 8,
+   "n_nonzero_all25": 5,
+   "n_selected_any": 1003,
+   "stable_symbols": [
+    "CD33",
+    "CST3",
+    "DNTT",
+    "MGST1",
+    "TCF3"
+   ]
+  },
+  "svm": {
+   "n_input_final": 200,
+   "n_nonzero_final": 200,
+   "base_loss": 0.3029446865489817,
+   "n_perm_positive": 165,
+   "top10_perm": [
+    {
+     "feature": "M23197_at",
+     "symbol": "CD33",
+     "perm_importance": 0.009956016525098888
+    },
+    {
+     "feature": "X95735_at",
+     "symbol": "ZYX",
+     "perm_importance": 0.008377429196162545
+    },
+    {
+     "feature": "M83652_s_at",
+     "symbol": "CFP",
+     "perm_importance": 0.007822714347443614
+    },
+    {
+     "feature": "M27891_at",
+     "symbol": "CST3",
+     "perm_importance": 0.0073776950386478
+    },
+    {
+     "feature": "M19507_at",
+     "symbol": "MPO",
+     "perm_importance": 0.007236182904143253
+    },
+    {
+     "feature": "L09209_s_at",
+     "symbol": "APLP2",
+     "perm_importance": 0.0069922352012492155
+    },
+    {
+     "feature": "M84526_at",
+     "symbol": "CFD",
+     "perm_importance": 0.006915397699812914
+    },
+    {
+     "feature": "U46499_at",
+     "symbol": "MGST1",
+     "perm_importance": 0.006775015745911354
+    },
+    {
+     "feature": "M22960_at",
+     "symbol": "CTSA",
+     "perm_importance": 0.006757484073523849
+    },
+    {
+     "feature": "M63138_at",
+     "symbol": "CTSD",
+     "perm_importance": 0.00669133795623848
+    }
+   ],
+   "n_selected_all25": 8,
+   "n_nonzero_all25": 8,
+   "n_selected_any": 1406,
+   "stable_symbols": [
+    "CD33",
+    "CFD",
+    "CST3",
+    "CSTA",
+    "DNTT",
+    "MGST1",
+    "TCF3",
+    "ZYX"
+   ]
+  },
+  "rf": {
+   "n_input_final": 200,
+   "n_nonzero_final": 178,
+   "base_loss": 0.2787675838227429,
+   "n_perm_positive": 131,
+   "top10_perm": [
+    {
+     "feature": "X95735_at",
+     "symbol": "ZYX",
+     "perm_importance": 0.02879563136505437
+    },
+    {
+     "feature": "M27891_at",
+     "symbol": "CST3",
+     "perm_importance": 0.024259496354895445
+    },
+    {
+     "feature": "M23197_at",
+     "symbol": "CD33",
+     "perm_importance": 0.019398293336484344
+    },
+    {
+     "feature": "D88422_at",
+     "symbol": "CSTA",
+     "perm_importance": 0.014767289426854683
+    },
+    {
+     "feature": "U46499_at",
+     "symbol": "MGST1",
+     "perm_importance": 0.013813001812788262
+    },
+    {
+     "feature": "M16038_at",
+     "symbol": "LYN",
+     "perm_importance": 0.013294703682871448
+    },
+    {
+     "feature": "L09209_s_at",
+     "symbol": "APLP2",
+     "perm_importance": 0.01035308717387698
+    },
+    {
+     "feature": "M92287_at",
+     "symbol": "CCND3",
+     "perm_importance": 0.010337372922783392
+    },
+    {
+     "feature": "M31523_at",
+     "symbol": "TCF3",
+     "perm_importance": 0.008585547371010544
+    },
+    {
+     "feature": "M83652_s_at",
+     "symbol": "CFP",
+     "perm_importance": 0.00715372964863916
+    }
+   ],
+   "n_selected_all25": 8,
+   "n_nonzero_all25": 8,
+   "n_selected_any": 1587,
+   "stable_symbols": [
+    "CD33",
+    "CFD",
+    "CST3",
+    "CSTA",
+    "DNTT",
+    "MGST1",
+    "TCF3",
+    "ZYX"
+   ]
+  },
+  "core20_sizes": {
+   "enlr": 9,
+   "svm": 34,
+   "rf": 41
+  },
+  "core20_common_all3": [
+   "D88422_at",
+   "J05243_at",
+   "M11722_at",
+   "M23197_at",
+   "M27891_at",
+   "M31523_at",
+   "M84526_at",
+   "U46499_at",
+   "X95735_at"
+  ],
+  "core20_common_symbols": [
+   "CD33",
+   "CFD",
+   "CST3",
+   "CSTA",
+   "DNTT",
+   "MGST1",
+   "SPTAN1",
+   "TCF3",
+   "ZYX"
+  ]
+ },
+ "gse13159": {
+  "enlr": {
+   "n_input_final": 1000,
+   "n_nonzero_final": 326,
+   "base_loss": 0.032772522419691086,
+   "n_perm_positive": 178,
+   "top10_perm": [
+    {
+     "feature": "207550_at",
+     "symbol": "MPL",
+     "perm_importance": 0.001070197174946467
+    },
+    {
+     "feature": "243110_x_at",
+     "symbol": "NPW",
+     "perm_importance": 0.001052126536766688
+    },
+    {
+     "feature": "204784_s_at",
+     "symbol": "MLF1",
+     "perm_importance": 0.001005938525001208
+    },
+    {
+     "feature": "205309_at",
+     "symbol": "SMPDL3B",
+     "perm_importance": 0.0009300239384174347
+    },
+    {
+     "feature": "1558890_at",
+     "symbol": "LOC100507054",
+     "perm_importance": 0.0008250503490368525
+    },
+    {
+     "feature": "234245_at",
+     "symbol": NaN,
+     "perm_importance": 0.0007083664337793986
+    },
+    {
+     "feature": "200986_at",
+     "symbol": "SERPING1",
+     "perm_importance": 0.0007013869782288869
+    },
+    {
+     "feature": "241607_at",
+     "symbol": "LOC730102",
+     "perm_importance": 0.0006994139403104782
+    },
+    {
+     "feature": "201596_x_at",
+     "symbol": "KRT18",
+     "perm_importance": 0.0006929693122704824
+    },
+    {
+     "feature": "203585_at",
+     "symbol": "ZNF185",
+     "perm_importance": 0.0006816414495309194
+    }
+   ],
+   "n_selected_all25": 50,
+   "n_nonzero_all25": 5,
+   "n_selected_any": 1170,
+   "stable_symbols": [
+    "KIT",
+    "LEF1",
+    "PNKD",
+    "SLC23A1",
+    "ZNF423"
+   ]
+  },
+  "svm": {
+   "n_input_final": 1000,
+   "n_nonzero_final": 1000,
+   "base_loss": 0.0453108107829758,
+   "n_perm_positive": 636,
+   "top10_perm": [
+    {
+     "feature": "207550_at",
+     "symbol": "MPL",
+     "perm_importance": 0.0009491731221232031
+    },
+    {
+     "feature": "205051_s_at",
+     "symbol": "KIT",
+     "perm_importance": 0.000944238042571726
+    },
+    {
+     "feature": "227461_at",
+     "symbol": "STON2",
+     "perm_importance": 0.0007822957267796346
+    },
+    {
+     "feature": "241133_at",
+     "symbol": "TRBV27",
+     "perm_importance": 0.0006525654671710228
+    },
+    {
+     "feature": "240766_at",
+     "symbol": NaN,
+     "perm_importance": 0.0006440500686689927
+    },
+    {
+     "feature": "243110_x_at",
+     "symbol": "NPW",
+     "perm_importance": 0.000642417396672285
+    },
+    {
+     "feature": "233177_s_at",
+     "symbol": "PNKD",
+     "perm_importance": 0.0006314983661094428
+    },
+    {
+     "feature": "208268_at",
+     "symbol": "ADAM28",
+     "perm_importance": 0.0006273929344794241
+    },
+    {
+     "feature": "223304_at",
+     "symbol": "SLC37A3",
+     "perm_importance": 0.0006171096340660089
+    },
+    {
+     "feature": "204784_s_at",
+     "symbol": "MLF1",
+     "perm_importance": 0.0006135229534086963
+    }
+   ],
+   "n_selected_all25": 10,
+   "n_nonzero_all25": 10,
+   "n_selected_any": 1171,
+   "stable_symbols": [
+    "C10orf11",
+    "CFD",
+    "LEF1",
+    "LEF1-AS1",
+    "MGST1",
+    "PNKD",
+    "SLC23A1"
+   ]
+  },
+  "rf": {
+   "n_input_final": 50,
+   "n_nonzero_final": 50,
+   "base_loss": 0.06564761568163731,
+   "n_perm_positive": 50,
+   "top10_perm": [
+    {
+     "feature": "233177_s_at",
+     "symbol": "PNKD",
+     "perm_importance": 0.10167858571121222
+    },
+    {
+     "feature": "243362_s_at",
+     "symbol": "LEF1-AS1",
+     "perm_importance": 0.04112356026688447
+    },
+    {
+     "feature": "221558_s_at",
+     "symbol": "LEF1",
+     "perm_importance": 0.03128379443036341
+    },
+    {
+     "feature": "214761_at",
+     "symbol": "ZNF423",
+     "perm_importance": 0.028060354873776845
+    },
+    {
+     "feature": "223732_at",
+     "symbol": "SLC23A1",
+     "perm_importance": 0.025674474413686296
+    },
+    {
+     "feature": "210948_s_at",
+     "symbol": "LEF1",
+     "perm_importance": 0.0245499471963569
+    },
+    {
+     "feature": "206591_at",
+     "symbol": "RAG1",
+     "perm_importance": 0.019221758987423298
+    },
+    {
+     "feature": "223120_at",
+     "symbol": "FUCA2",
+     "perm_importance": 0.01558391031103095
+    },
+    {
+     "feature": "200661_at",
+     "symbol": "CTSA",
+     "perm_importance": 0.01547904190632896
+    },
+    {
+     "feature": "225790_at",
+     "symbol": "MSRB3",
+     "perm_importance": 0.014635753069663797
+    }
+   ],
+   "n_selected_all25": 9,
+   "n_nonzero_all25": 9,
+   "n_selected_any": 1127,
+   "stable_symbols": [
+    "C10orf11",
+    "LEF1",
+    "LEF1-AS1",
+    "MGST1",
+    "PNKD",
+    "SLC23A1"
+   ]
+  },
+  "core20_sizes": {
+   "enlr": 848,
+   "svm": 844,
+   "rf": 52
+  },
+  "core20_common_all3": [
+   "1554127_s_at",
+   "1565162_s_at",
+   "1566362_at",
+   "1566363_at",
+   "200661_at",
+   "201360_at",
+   "202862_at",
+   "203041_s_at",
+   "203799_at",
+   "204548_at",
+   "205051_s_at",
+   "205382_s_at",
+   "205683_x_at",
+   "206120_at",
+   "206591_at",
+   "207134_x_at",
+   "207741_x_at",
+   "208248_x_at",
+   "208702_x_at",
+   "208703_s_at",
+   "208704_x_at",
+   "209318_x_at",
+   "210084_x_at",
+   "210487_at",
+   "210948_s_at",
+   "211404_s_at",
+   "214708_at",
+   "214761_at",
+   "214875_x_at",
+   "215382_x_at",
+   "216474_x_at",
+   "219013_at",
+   "219332_at",
+   "220416_at",
+   "221286_s_at",
+   "221558_s_at",
+   "222692_s_at",
+   "223120_at",
+   "223703_at",
+   "223732_at",
+   "224918_x_at",
+   "224973_at",
+   "225032_at",
+   "225782_at",
+   "225790_at",
+   "226438_at",
+   "231736_x_at",
+   "233177_s_at",
+   "238513_at",
+   "238583_at",
+   "243362_s_at",
+   "243363_at"
+  ],
+  "core20_common_symbols": [
+   "APLP2",
+   "ATP8B4",
+   "C10orf11",
+   "CD302",
+   "CD33",
+   "CFD",
+   "CST3",
+   "CTSA",
+   "DNTT",
+   "FAH",
+   "FAM46A",
+   "FNDC3B",
+   "FUCA2",
+   "GALNT11",
+   "KIT",
+   "LAMP2",
+   "LEF1",
+   "LEF1-AS1",
+   "MGST1",
+   "MICALL2",
+   "MSRB3",
+   "MZB1",
+   "PLAGL1",
+   "PNKD",
+   "PRRG4",
+   "RAG1",
+   "SLC23A1",
+   "SNTB1",
+   "STAR",
+   "TPSAB1",
+   "TPSB2",
+   "ZNF423"
+  ]
+ },
+ "cross": {
+  "golub_core": 9,
+  "gse_core": 32,
+  "common": [
+   "CD33",
+   "CFD",
+   "CST3",
+   "DNTT",
+   "MGST1"
+  ]
+ }
+}
