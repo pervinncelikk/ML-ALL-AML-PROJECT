@@ -1,6 +1,7 @@
 """Final deneylerinin ortak çekirdeği: sızıntısız pipeline, arama uzayları, metrikler, iç içe CV.
 
-Sızıntı kuralı: veriden öğrenilen HER adım (varyasyon filtresi, ölçekleme, gen seçimi, sınıflandırıcı) sklearn Pipeline içindedir. Pipeline yalnızca eğitim katında
+Sızıntı kuralı: veriden öğrenilen HER adım (varyasyon filtresi, imputasyon, ölçekleme, gen seçimi,
+yeniden örnekleme, sınıflandırıcı) sklearn Pipeline içindedir. Pipeline yalnızca eğitim katında
 `fit` edilir; doğrulama/test katı yalnızca `transform`/`predict` görür.
 """
 import json
@@ -8,21 +9,24 @@ import time
 import warnings
 
 import numpy as np
+from joblib import Memory
 from scipy import stats
-from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.base import BaseEstimator, TransformerMixin, clone
+from sklearn.decomposition import PCA
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.feature_selection import f_classif
+from sklearn.impute import KNNImputer, SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (accuracy_score, average_precision_score, balanced_accuracy_score,
                              confusion_matrix, f1_score, precision_score, recall_score, roc_auc_score)
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import FunctionTransformer, StandardScaler
+from sklearn.preprocessing import FunctionTransformer, MinMaxScaler, StandardScaler
 from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
 
-from config import CLIP_HIGH, CLIP_LOW, DIFF_MIN, FOLD_MIN, SEED, TAB
+from config import CLIP_HIGH, CLIP_LOW, DIFF_MIN, FOLD_MIN, ROOT, SEED, TAB
 
 warnings.filterwarnings("ignore", category=ConvergenceWarning)
 
@@ -48,6 +52,14 @@ def _clip(X, low=CLIP_LOW, high=CLIP_HIGH):
     return np.clip(X, low, high)
 
 
+def _log2_raw(X):
+    """Kırpmasız log2 (modül yaklaşımı): <=0 değerler -inf/NaN üretir, bunlar NaN yapılır."""
+    with np.errstate(divide="ignore", invalid="ignore"):
+        Z = np.log2(X)
+    Z[~np.isfinite(Z)] = np.nan
+    return Z
+
+
 class VariationFilter(BaseEstimator, TransformerMixin):
     """Dudoit ve ark. (2002) filtresi: max/min > fold ve max-min > diff (kırpılmış ham ölçekte).
     Eşiği geçen genler YALNIZCA eğitim katından belirlenir."""
@@ -62,6 +74,29 @@ class VariationFilter(BaseEstimator, TransformerMixin):
 
     def transform(self, X):
         return X[:, self.support_]
+
+
+_MEM = Memory(str(ROOT / ".cache_sklearn"), verbose=0)
+
+
+@_MEM.cache
+def _knn_impute(X_train, X, n_neighbors):
+    return KNNImputer(n_neighbors=n_neighbors, keep_empty_features=True).fit(X_train).transform(X)
+
+
+class CachedKNNImputer(BaseEstimator, TransformerMixin):
+    """KNN ile eksik değer doldurma. Komşular YALNIZCA eğitim katından aranır. Izgara aramasında aynı
+    (eğitim katı, dönüştürülen veri) çifti defalarca geldiği için sonuç diskte önbelleğe alınır (yalnız hız için)."""
+
+    def __init__(self, n_neighbors=5):
+        self.n_neighbors = n_neighbors
+
+    def fit(self, X, y=None):
+        self.X_train_ = np.asarray(X)
+        return self
+
+    def transform(self, X):
+        return _knn_impute(self.X_train_, np.asarray(X), self.n_neighbors)
 
 
 class TopVariance(BaseEstimator, TransformerMixin):
@@ -127,27 +162,52 @@ GRIDS = {   # parametre · aralık · ölçek -> rapor Tablo (arama uzayı)
 
 
 def make_pipeline(model, dataset="golub", seed=SEED, variant="base"):
-    """Sızıntısız pipeline.
+    """Sızıntısız pipeline. `variant` ön işleme ablasyonları içindir (bkz. run_ablation.py).
 
     golub    : kırpma[100,16000] -> varyasyon filtresi -> log2 -> z-skor -> F-testi(k) -> sınıflandırıcı
     gse13159 : (veri 0-1 ölçeğinde, log yok) varyans filtresi -> z-skor -> F-testi(k) -> sınıflandırıcı
     """
-    if variant != "base":
-        raise ValueError(variant)
-    clf = make_clf(model, seed, "balanced")
+    cw = None if variant == "no_class_weight" else "balanced"
+    clf = make_clf(model, seed, cw)
     scale = ("scale", StandardScaler())
+    if variant == "minmax":
+        scale = ("scale", MinMaxScaler())
+    elif variant == "no_scale":
+        scale = ("scale", "passthrough")
     select = ("select", FTestSelector(k=100))
     if dataset == "gse13159":
         steps = [("varfilt", TopVariance(5000)), scale, select]
-    else:
+    elif variant in ("base", "minmax", "no_scale", "no_class_weight", "smote", "pca"):
         steps = [("clip", FunctionTransformer(_clip)), ("varfilt", VariationFilter()),
                  ("log", FunctionTransformer(np.log2)), scale, select]
+    elif variant == "clip20":            # yönergedeki alt eşik 20
+        steps = [("clip", FunctionTransformer(_clip, kw_args={"low": 20})), ("varfilt", VariationFilter()),
+                 ("log", FunctionTransformer(np.log2)), scale, select]
+    elif variant == "no_varfilt":
+        steps = [("clip", FunctionTransformer(_clip)), ("log", FunctionTransformer(np.log2)), scale, select]
+    elif variant == "no_log":
+        steps = [("clip", FunctionTransformer(_clip)), ("varfilt", VariationFilter()), scale, select]
+    elif variant in ("impute_mean", "impute_median", "impute_knn"):   # modül: log + INF/NaN doldurma
+        imp = {"impute_mean": SimpleImputer(strategy="mean", keep_empty_features=True), "impute_median": SimpleImputer(strategy="median", keep_empty_features=True),
+               "impute_knn": CachedKNNImputer(n_neighbors=5)}[variant]
+        steps = [("log", FunctionTransformer(_log2_raw)), ("impute", imp), scale, select]
+    else:
+        raise ValueError(variant)
+    if variant == "pca":                 # filtre yerine boyut indirgeme
+        steps[-1] = ("select", PCA(n_components=10, random_state=seed))
+    if variant == "smote":               # yeniden örnekleme yalnızca eğitim katında (imblearn Pipeline)
+        from imblearn.over_sampling import SMOTE
+        from imblearn.pipeline import Pipeline as ImbPipeline
+        return ImbPipeline(steps + [("smote", SMOTE(random_state=seed, k_neighbors=3)), ("clf", make_clf(model, seed, None))])
     return Pipeline(steps + [("clf", clf)])
 
 
 def make_grid(model, variant="base", k_fixed="tune"):
     g = dict(GRIDS[model])
-    if k_fixed != "tune":
+    if variant == "pca":
+        g.pop("select__k")
+        g["select__n_components"] = [2, 5, 10, 20]
+    elif k_fixed != "tune":
         g["select__k"] = [k_fixed]
     return g
 
@@ -205,6 +265,8 @@ def selected_features(pipe, n_features):
     for name, step in pipe.steps[:-1]:
         if hasattr(step, "support_"):
             idx = idx[step.support_]
+        elif isinstance(step, PCA):
+            return None
     return idx
 
 

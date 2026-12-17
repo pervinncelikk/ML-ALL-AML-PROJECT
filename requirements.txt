@@ -10,5 +10,7 @@ umap-learn==0.5.12
 adjustText
 pyreadr
 kaggle
+imbalanced-learn==0.14.2
+optuna==5.0.0
 torch==2.15.0
 tabpfn==10.0.0
