@@ -1,0 +1,18 @@
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Metric} & \textbf{Comparison} & \textbf{Mean diff.} & \textbf{Wilcoxon $p$} & \textbf{Holm $p$} & \textbf{Corr. $t$ $p$} & \textbf{Holm $p$}\\
+\midrule
+Balanced acc. & Friedman $\chi^2$=6.80 & & 0.0334 & & & \\
+ & EN-LR -- Linear SVM & -0.0014 & 0.2181 & 0.2181 & 0.6617 & 1.0000\\
+ & EN-LR -- Random forest & 0.0028 & 0.0634 & 0.1268 & 0.5114 & 1.0000\\
+ & Linear SVM -- Random forest & 0.0041 & 0.0016 & 0.0049 & 0.1668 & 0.5005\\
+ROC-AUC & Friedman $\chi^2$=3.17 & & 0.2048 & & & \\
+ & EN-LR -- Linear SVM & -0.0005 & 0.1411 & 0.2399 & 0.5325 & 1.0000\\
+ & EN-LR -- Random forest & 0.0003 & 0.1199 & 0.2399 & 0.5469 & 1.0000\\
+ & Linear SVM -- Random forest & 0.0008 & 0.0123 & 0.0370 & 0.3031 & 0.9092\\
+Accuracy & Friedman $\chi^2$=7.01 & & 0.0300 & & & \\
+ & EN-LR -- Linear SVM & -0.0014 & 0.2162 & 0.2239 & 0.6645 & 1.0000\\
+ & EN-LR -- Random forest & 0.0028 & 0.1120 & 0.2239 & 0.5129 & 1.0000\\
+ & Linear SVM -- Random forest & 0.0042 & 0.0017 & 0.0051 & 0.1684 & 0.5051\\
+\bottomrule
+\end{tabular}

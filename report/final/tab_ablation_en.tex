@@ -1,0 +1,18 @@
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Variant} & \textbf{EN-LR} & \textbf{Linear SVM} & \textbf{Random forest}\\
+\midrule
+Base pipeline & 0.943$\pm$0.057 & 0.961$\pm$0.051 & 0.964$\pm$0.047\\
+clip at 20 & 0.960 (+0.017) & 0.965 (+0.004) & 0.966 (+0.002)\\
+no variation filter & 0.945 (+0.002) & 0.959 (--0.002) & 0.959 (--0.004)\\
+no log$_2$ & 0.957 (+0.014) & 0.970 (+0.009) & 0.976 (+0.012)\\
+log + mean imputation (module) & 0.970 (+0.027) & 0.962 (+0.000) & 0.970 (+0.006)\\
+log + median imputation & 0.974 (+0.031) & 0.964 (+0.002) & 0.974 (+0.010)\\
+log + KNN imputation & 0.964 (+0.021) & 0.978 (+0.017) & 0.972 (+0.008)\\
+min-max scaling & 0.965 (+0.022) & 0.967 (+0.006) & 0.964 (+0.000)\\
+no scaling & 0.951 (+0.008) & 0.959 (--0.002) & 0.964 (+0.000)\\
+PCA instead of filter & 0.936 (--0.007) & 0.965 (+0.004) & 0.866 (--0.098)\\
+no class weights & 0.963 (+0.020) & 0.974 (+0.012) & 0.964 (+0.000)\\
+SMOTE (train folds) & 0.955 (+0.012) & 0.963 (+0.002) & 0.970 (+0.006)\\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,15 @@
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Method} & \textbf{Search} & \textbf{Trials} & \textbf{Balanced acc.} & \textbf{Time (s/fold)}\\
+\midrule
+EN-LR & Grid & 48 & 0.939$\pm$0.065 & 4.6\\
+EN-LR & Randomized & 20 & 0.939$\pm$0.065 & 1.9\\
+EN-LR & Bayesian (Optuna/TPE) & 20 & 0.939$\pm$0.065 & 4.8\\
+Linear SVM & Grid & 20 & 0.939$\pm$0.065 & 0.8\\
+Linear SVM & Randomized & 20 & 0.959$\pm$0.065 & 0.8\\
+Linear SVM & Bayesian (Optuna/TPE) & 20 & 0.939$\pm$0.065 & 3.1\\
+Random forest & Grid & 24 & 0.949$\pm$0.050 & 21.6\\
+Random forest & Randomized & 20 & 0.969$\pm$0.045 & 17.6\\
+Random forest & Bayesian (Optuna/TPE) & 20 & 0.949$\pm$0.050 & 23.5\\
+\bottomrule
+\end{tabular}

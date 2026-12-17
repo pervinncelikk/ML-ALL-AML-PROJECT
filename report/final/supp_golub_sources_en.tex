@@ -1,0 +1,13 @@
+\begin{tabular}{@{}lccl@{}}
+\toprule
+\textbf{Method} & \textbf{Seen centre} & \textbf{Unseen centre} & \textbf{Misclassified patients (centre/tissue/class)}\\
+\midrule
+Module baseline (DT, raw) & 2/21 & 1/13 & 68 (DFCI/PB/ALL), 67 (DFCI/PB/ALL), 66 (CCG/BM/AML)\\
+EN-LR & 0/21 & 1/13 & 66 (CCG/BM/AML)\\
+Linear SVM & 0/21 & 2/13 & 60 (St-Jude/BM/AML), 66 (CCG/BM/AML)\\
+Random forest & 0/21 & 4/13 & 54 (St-Jude/BM/AML), 60 (St-Jude/BM/AML), 61 (St-Jude/BM/AML), 66 (CCG/BM/AML)\\
+Decision tree & 2/21 & 1/13 & 68 (DFCI/PB/ALL), 67 (DFCI/PB/ALL), 66 (CCG/BM/AML)\\
+MLP (B1) & 1/21 & 1/13 & 67 (DFCI/PB/ALL), 66 (CCG/BM/AML)\\
+TabPFN v2 (B2) & 0/21 & 2/13 & 60 (St-Jude/BM/AML), 66 (CCG/BM/AML)\\
+\bottomrule
+\end{tabular}

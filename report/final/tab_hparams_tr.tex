@@ -1,0 +1,23 @@
+\begin{tabular}{@{}lllc@{}}
+\toprule
+\textbf{Yöntem} & \textbf{Parametre (ölçek)} & \textbf{Aralık} & \textbf{Seçilen (G / S)}\\
+\midrule
+\multirow{3}{*}{EA-LR} & $k$ (log) & \{10, 50, 200, 1000\} & 200 / 1000\\
+ & $C$ (log) & \{0{,}01, 0{,}1, 1, 10\} & 0{,}1 / 0{,}1\\
+ & $\ell_1$ oranı (doğr.) & \{0{,}1, 0{,}5, 0{,}9\} & 0{,}1 / 0{,}1\\
+\addlinespace[1pt]
+\multirow{2}{*}{Doğrusal DVM} & $k$ (log) & \{10, 50, 200, 1000\} & 200 / 1000\\
+ & $C$ (log) & \{0{,}001, 0{,}01, 0{,}1, 1, 10\} & 0{,}001 / 0{,}001\\
+\addlinespace[1pt]
+\multirow{3}{*}{Rastgele orman} & $k$ (log) & \{10, 50, 200, 1000\} & 200 / 50\\
+ & max\_features (kat.) & \{sqrt, log2\} & sqrt / sqrt\\
+ & min\_leaf (doğr.) & \{1, 3, 5\} & 1 / 1\\
+\addlinespace[1pt]
+\multirow{4}{*}{MLP} & $k$ (log) & \{50, 200, 1000\} & 200 / 1000\\
+ & gizli birim (log) & \{32, 128\} & 32 / 32\\
+ & dropout (doğr.) & \{0{,}2, 0{,}5\} & 0{,}2 / 0{,}2\\
+ & weight decay (log) & \{0{,}0001, 0{,}01\} & 0{,}0001 / 0{,}01\\
+\addlinespace[1pt]
+\multirow{1}{*}{TabPFN v2} & $k$ (log) & \{50, 200, 500\} & 200 / --\\
+\bottomrule
+\end{tabular}
